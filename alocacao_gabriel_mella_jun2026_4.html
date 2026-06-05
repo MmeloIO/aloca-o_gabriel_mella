@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alocação | Gabriel Mella | Jun 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+
+  /* ── LOCK SCREEN ── */
+  #lock-screen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: #0A0C1A;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .lock-card {
+    background: #111428;
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 18px;
+    padding: 44px 40px 40px;
+    width: 100%; max-width: 380px;
+    text-align: center;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  }
+  .lock-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 22px;
+  }
+  .lock-brand {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: #C9A84C; margin-bottom: 6px; font-weight: 500;
+  }
+  .lock-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px;
+  }
+  .lock-sub { font-size: 12.5px; color: #7E83A8; margin-bottom: 28px; line-height: 1.5; }
+  .lock-input {
+    width: 100%; padding: 13px 16px;
+    background: #161930; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; color: #E8EAF2;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; margin-bottom: 12px;
+    transition: border-color .2s;
+    letter-spacing: 2px;
+  }
+  .lock-input:focus { border-color: rgba(201,168,76,0.4); }
+  .lock-input.error { border-color: rgba(224,92,92,0.5); animation: shake .3s ease; }
+  .lock-btn {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, #C9A84C, #e4c97a);
+    border: none; border-radius: 10px;
+    color: #0A0C1A; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer;
+    transition: opacity .2s;
+  }
+  .lock-btn:hover { opacity: .88; }
+  .lock-error { font-size: 12px; color: #E05C5C; margin-top: 10px; min-height: 16px; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+  }
+
+:root {
+  --navy: #1E2761;
+  --gold: #C9A84C;
+  --gold-light: #e4c97a;
+  --bg: #0A0C1A;
+  --surface: #111428;
+  --surface2: #161930;
+  --surface3: #1c2040;
+  --text: #E8EAF2;
+  --text-muted: #7E83A8;
+  --border: rgba(201,168,76,0.16);
+  --border-soft: rgba(255,255,255,0.05);
+  --green: #2ECC8A;
+  --green-dim: rgba(46,204,138,0.08);
+  --red: #E05C5C;
+  --blue: #4A9EE8;
+  --blue-dim: rgba(74,158,232,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(140deg, #090b18 0%, #141728 55%, #1a2050 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 44px 52px 36px;
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; top: -100px; right: -60px;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 68%);
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: -60px; left: 30%;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,158,232,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; }
+.brand {
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px; font-weight: 500;
+}
+.client-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 700; color: #fff; letter-spacing: -0.5px;
+}
+.header-right { text-align: right; }
+.header-date { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.header-patrimonio-label { font-size: 10px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+.header-patrimonio {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1.1;
+}
+.header-aporte {
+  font-size: 12px; color: var(--text-muted); margin-top: 4px;
+}
+.header-aporte span { color: var(--green); font-weight: 500; }
+
+/* ── CONTAINER ── */
+.container { max-width: 980px; margin: 0 auto; padding: 44px 36px 72px; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── CARTEIRA TOTAL — MACRO ── */
+.macro-total-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px 32px;
+  margin-bottom: 12px;
+}
+.macro-total-title {
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 22px; font-weight: 500;
+}
+.macro-total-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+.macro-col {
+  padding: 0 20px;
+  border-right: 1px solid var(--border-soft);
+  position: relative;
+}
+.macro-col:first-child { padding-left: 0; }
+.macro-col:last-child { border-right: none; }
+.macro-col-name { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+.macro-col-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 2px;
+}
+.macro-col-pct { font-size: 12px; color: var(--gold); font-weight: 500; }
+.macro-col-bar { height: 2px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-top: 10px; }
+.macro-col-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+
+/* total row below */
+.macro-total-row {
+  display: flex; justify-content: flex-end; align-items: center;
+  padding-top: 18px; margin-top: 18px;
+  border-top: 1px solid var(--border-soft);
+  gap: 8px;
+}
+.macro-total-row-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+.macro-total-row-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: var(--gold);
+}
+
+/* ── APORTE HIGHLIGHT ── */
+.aporte-banner {
+  background: linear-gradient(135deg, rgba(46,204,138,0.06) 0%, rgba(46,204,138,0.02) 100%);
+  border: 1px solid rgba(46,204,138,0.18);
+  border-radius: 12px;
+  padding: 18px 24px;
+  margin-bottom: 40px;
+  display: flex; align-items: center; gap: 18px;
+}
+.aporte-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(46,204,138,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.aporte-title { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 3px; }
+.aporte-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── SPLIT ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.two-col-wide { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+/* ── SECTION BLOCK ── */
+.block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.block-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface2);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.block-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 600; color: #fff;
+}
+.block-badge {
+  font-size: 11px;
+  background: rgba(201,168,76,0.1);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.22);
+  border-radius: 20px;
+  padding: 3px 12px; letter-spacing: 0.4px;
+}
+.block-badge.red {
+  background: rgba(224,92,92,0.08);
+  color: var(--red);
+  border-color: rgba(224,92,92,0.2);
+}
+.block-badge.blue {
+  background: var(--blue-dim);
+  color: var(--blue);
+  border-color: rgba(74,158,232,0.2);
+}
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; }
+th {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 500;
+  padding: 11px 18px; text-align: left;
+  border-bottom: 1px solid var(--border-soft);
+}
+td { padding: 13px 18px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.tr { text-align: right; }
+.tc { text-align: center; }
+
+.ticker {
+  display: inline-block;
+  background: var(--blue-dim); color: var(--blue);
+  border: 1px solid rgba(74,158,232,0.18);
+  border-radius: 5px; padding: 2px 8px;
+  font-size: 11.5px; font-weight: 500; letter-spacing: 0.5px;
+}
+.tag {
+  display: inline-block;
+  background: var(--green-dim); color: var(--green);
+  border: 1px solid rgba(46,204,138,0.14);
+  border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 500;
+}
+.val { font-weight: 500; color: #fff; }
+.dy { color: var(--green); font-weight: 500; }
+.muted { color: var(--text-muted); }
+
+.total-row td {
+  border-top: 1px solid var(--border);
+  padding: 14px 18px;
+  background: rgba(201,168,76,0.03);
+}
+.total-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+.total-val { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); font-weight: 600; }
+
+/* ── VENDA ── */
+.sell-body { padding: 18px 22px; }
+.sell-row {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: rgba(224,92,92,0.05);
+  border: 1px solid rgba(224,92,92,0.13);
+  border-radius: 10px; padding: 15px 18px;
+}
+.sell-icon {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(224,92,92,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; color: var(--red);
+}
+.sell-ticker { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 4px; }
+.sell-reason { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 52px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--gold); letter-spacing: 1px; }
+.footer-text { font-size: 11px; color: var(--text-muted); text-align: right; line-height: 1.6; }
+.disclaimer {
+  margin-top: 24px; padding: 15px 18px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; font-size: 11px; color: var(--text-muted); line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .header { padding: 32px 24px 28px; }
+  .container { padding: 28px 18px 56px; }
+  .macro-total-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .macro-col { border-right: none; padding: 0; }
+  .two-col, .two-col-wide { grid-template-columns: 1fr; }
+  th, td { padding: 10px 12px; font-size: 12px; }
+}
+</style>
+</head>
+<body style="overflow:hidden">
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-brand">Grão · Grupo Primo</div>
+    <div class="lock-title">Relatório Protegido</div>
+    <p class="lock-sub">Gabriel Mella · Alocação Jun 2026<br>Digite a senha para acessar.</p>
+    <input class="lock-input" id="lock-input" type="password" placeholder="••••••••••••" autocomplete="off" />
+    <button class="lock-btn" onclick="checkPassword()">Acessar</button>
+    <div class="lock-error" id="lock-error"></div>
+  </div>
+</div>
+
+<script>
+  // hash simples para não expor a senha em texto puro
+  async function sha256(msg) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  const HASH = '303ef03c7d48380e69e60df18b0f8e1645416eddec1cc7071d330032ed2562fe'; // gabriel2026
+
+  document.getElementById('lock-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPassword();
+  });
+
+  async function checkPassword() {
+    const val = document.getElementById('lock-input').value;
+    const h = await sha256(val);
+    const inp = document.getElementById('lock-input');
+    const err = document.getElementById('lock-error');
+    if (h === HASH) {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.body.style.overflow = '';
+    } else {
+      inp.classList.add('error');
+      err.textContent = 'Senha incorreta. Tente novamente.';
+      inp.value = '';
+      setTimeout(() => inp.classList.remove('error'), 400);
+    }
+  }
+</script>
+
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">Grão · Grupo Primo</div>
+      <div class="client-name">Gabriel Mella</div>
+    </div>
+    <div class="header-right">
+      <div class="header-date">Alocação · Junho 2026</div>
+      <div class="header-patrimonio-label">Patrimônio Total</div>
+      <div class="header-patrimonio">R$ 41.508,89</div>
+      <div class="header-aporte">Sendo <span>+ R$ 10.000,00</span> de novo aporte</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- ── CARTEIRA TOTAL ── -->
+  <div class="section-label">Visão Consolidada · Carteira Total</div>
+
+  <div class="macro-total-card">
+    <div class="macro-total-title">Alocação por Classe de Ativo · Posição Consolidada</div>
+    <div class="macro-total-grid">
+
+      <div class="macro-col">
+        <div class="macro-col-name">Ações e Negócios</div>
+        <div class="macro-col-val">R$ 5.591,88</div>
+        <div class="macro-col-pct">13,47%</div>
+        <div class="macro-col-bar"><div class="macro-col-bar-fill" style="width:13.47%"></div></div>
+      </div>
+
+      <div class="macro-col">
+        <div class="macro-col-name">Real Estate</div>
+        <div class="macro-col-val">R$ 8.474,70</div>
+        <div class="macro-col-pct">20,42%</div>
+        <div class="macro-col-bar"><div class="macro-col-bar-fill" style="width:20.42%"></div></div>
+      </div>
+
+      <div class="macro-col">
+        <div class="macro-col-name">Caixa · Renda Fixa</div>
+        <div class="macro-col-val">R$ 22.874,50</div>
+        <div class="macro-col-pct">55,11%</div>
+        <div class="macro-col-bar"><div class="macro-col-bar-fill" style="width:55.11%"></div></div>
+      </div>
+
+      <div class="macro-col">
+        <div class="macro-col-name">Ativos Internacionais</div>
+        <div class="macro-col-val">R$ 4.240,79</div>
+        <div class="macro-col-pct">10,22%</div>
+        <div class="macro-col-bar"><div class="macro-col-bar-fill" style="width:10.22%"></div></div>
+      </div>
+
+      <div class="macro-col">
+        <div class="macro-col-name">Alternativos</div>
+        <div class="macro-col-val">R$ 319,70</div>
+        <div class="macro-col-pct">0,77%</div>
+        <div class="macro-col-bar"><div class="macro-col-bar-fill" style="width:0.77%"></div></div>
+      </div>
+
+    </div>
+    <div class="macro-total-row">
+      <span class="macro-total-row-label">Total Consolidado</span>
+      <span class="macro-total-row-val">R$ 41.508,89</span>
+    </div>
+  </div>
+
+  <!-- APORTE BANNER -->
+  <div class="aporte-banner" style="margin-bottom:40px">
+    <div class="aporte-icon">↑</div>
+    <div>
+      <div class="aporte-title">Novo Aporte · Junho 2026 — R$ 10.000,00</div>
+      <div class="aporte-desc">Os ativos abaixo refletem a alocação deste aporte. A visão macro acima já considera o patrimônio total consolidado (posição anterior + aporte).</div>
+    </div>
+  </div>
+
+  <!-- ── APORTE MACRO ── -->
+  <div class="section-label">Alocação do Aporte · R$ 10.000</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px">
+    <div style="background:var(--surface);border:1px solid rgba(201,168,76,0.35);border-top:3px solid var(--gold);border-radius:12px;padding:20px 18px">
+      <div style="font-size:28px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">90%</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">R$ 9.000</div>
+      <div style="font-size:12px;color:var(--text);font-weight:500">Caixa · Renda Fixa</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 18px">
+      <div style="font-size:28px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">9%</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">R$ 900</div>
+      <div style="font-size:12px;color:var(--text);font-weight:500">Ações e Negócios</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 18px">
+      <div style="font-size:28px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">1%</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">R$ 100</div>
+      <div style="font-size:12px;color:var(--text);font-weight:500">Ativos Internacionais</div>
+    </div>
+  </div>
+
+  <!-- ── RENDA FIXA ── -->
+  <div class="section-label">Detalhamento do Aporte · Caixa & Renda Fixa</div>
+
+  <div class="block">
+    <div class="block-header">
+      <div class="block-title">Caixa · Renda Fixa</div>
+      <div class="block-badge">R$ 9.000,00 alocados</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ativo</th>
+          <th>Ticker</th>
+          <th class="tr">Valor</th>
+          <th>Estratégia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CDB – Banco Santander</td>
+          <td class="muted">—</td>
+          <td class="tr val">R$ 1.075,61</td>
+          <td><span class="tag">Reserva de Emergência</span></td>
+        </tr>
+        <tr>
+          <td>CDB – Banco Santander</td>
+          <td class="muted">—</td>
+          <td class="tr val">R$ 5.107,00</td>
+          <td><span class="tag">Projeto Apartamento</span></td>
+        </tr>
+        <tr>
+          <td>Fundo de Renda Fixa</td>
+          <td><span class="ticker">JURO11</span></td>
+          <td class="tr val">R$ 670,67 <span class="muted" style="font-size:11px">(7 × R$ 95,81)</span></td>
+          <td><span class="tag">Ind. Financeira</span></td>
+        </tr>
+        <tr>
+          <td>Fundo de Renda Fixa</td>
+          <td><span class="ticker">CPTI11</span></td>
+          <td class="tr val">R$ 700,72 <span class="muted" style="font-size:11px">(8 × R$ 87,59)</span></td>
+          <td><span class="tag">Ind. Financeira</span></td>
+        </tr>
+        <tr>
+          <td>Tesouro IPCA+ 2050</td>
+          <td class="muted">—</td>
+          <td class="tr val">R$ 1.446,00</td>
+          <td><span class="tag">Ind. Financeira</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="2"><span class="total-label">Total Alocado</span></td>
+          <td class="tr"><span class="total-val">R$ 9.000,00</span></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ── AÇÕES ── -->
+  <div class="section-label">Detalhamento do Aporte · Ações e Negócios</div>
+
+  <div class="block">
+    <div class="block-header">
+      <div class="block-title">Ações e Negócios</div>
+      <div class="block-badge">R$ 900,28 alocados</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th class="tr">Preço Atual</th>
+          <th class="tr">DY Potencial</th>
+          <th class="tr">Preço Máx. Compra</th>
+          <th class="tc">Qtd.</th>
+          <th class="tr">Valor Total</th>
+          <th>Segmento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ticker">FESA4</span></td>
+          <td class="tr val">R$ 6,20</td>
+          <td class="tr dy">9,3%</td>
+          <td class="tr muted">R$ 9,50</td>
+          <td class="tc">12</td>
+          <td class="tr val">R$ 74,40</td>
+          <td class="muted" style="font-size:12px">Siderurgia</td>
+        </tr>
+        <tr>
+          <td><span class="ticker">BRBI11</span></td>
+          <td class="tr val">R$ 15,02</td>
+          <td class="tr dy">7,4%</td>
+          <td class="tr muted">R$ 17,87</td>
+          <td class="tc">17</td>
+          <td class="tr val">R$ 255,34</td>
+          <td class="muted" style="font-size:12px">Financeiro</td>
+        </tr>
+        <tr>
+          <td><span class="ticker">KEPL3</span></td>
+          <td class="tr val">R$ 6,30</td>
+          <td class="tr dy">7,0%</td>
+          <td class="tr muted">R$ 9,55</td>
+          <td class="tc">40</td>
+          <td class="tr val">R$ 252,00</td>
+          <td class="muted" style="font-size:12px">Indústria</td>
+        </tr>
+        <tr>
+          <td><span class="ticker">GMAT3</span></td>
+          <td class="tr val">R$ 4,11</td>
+          <td class="tr dy">4,9%</td>
+          <td class="tr muted">R$ 6,92</td>
+          <td class="tc">26</td>
+          <td class="tr val">R$ 106,86</td>
+          <td class="muted" style="font-size:12px">Varejo Alimentar</td>
+        </tr>
+        <tr>
+          <td><span class="ticker">BBSE3</span></td>
+          <td class="tr val">R$ 35,28</td>
+          <td class="tr dy">12,2%</td>
+          <td class="tr muted">R$ 36,00</td>
+          <td class="tc">6</td>
+          <td class="tr val">R$ 211,68</td>
+          <td class="muted" style="font-size:12px">Seguros</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="4"><span class="total-label">Total Alocado</span></td>
+          <td></td>
+          <td class="tr"><span class="total-val">R$ 900,28</span></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ── INTERNACIONAIS ── -->
+  <div class="section-label">Detalhamento do Aporte · Ativos Internacionais</div>
+
+  <div class="block">
+    <div class="block-header">
+      <div class="block-title">Ativos Internacionais</div>
+      <div class="block-badge">R$ 92,68 alocados</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th class="tr">Preço Atual</th>
+          <th class="tc">Qtd.</th>
+          <th class="tr">Valor Total</th>
+          <th>Estratégia</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ticker">GOLD11</span></td>
+          <td class="tr val">R$ 23,17</td>
+          <td class="tc">4</td>
+          <td class="tr val">R$ 92,68</td>
+          <td><span class="tag">Ind. Financeira</span></td>
+          <td class="muted" style="font-size:12px">Ouro físico via ETF local — sem conta no exterior</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="3"><span class="total-label">Total Alocado</span></td>
+          <td class="tr"><span class="total-val">R$ 92,68</span></td>
+          <td colspan="2"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ── VENDA ── -->
+  <div class="section-label">Movimentação Recomendada</div>
+
+  <div class="block">
+    <div class="block-header">
+      <div class="block-title">Recomendação de Venda</div>
+      <div class="block-badge red">Troca Estratégica</div>
+    </div>
+    <div class="sell-body">
+      <div class="sell-row">
+        <div class="sell-icon">↕</div>
+        <div>
+          <div class="sell-ticker">ABCB4 → BRBI11</div>
+          <div class="sell-reason">
+            A recomendação é vender <strong style="color:var(--text)">ABCB4 (Banco ABC Brasil)</strong> e substituir por <strong style="color:var(--text)">BRBI11 (BR Partners)</strong>. O entendimento é que o BR Partners apresenta melhor potencial de crescimento, maior rentabilidade e capacidade superior de geração de dividendos no longo prazo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESERVA & PROJETOS ── -->
+  <div class="section-label">Reserva & Projetos · Posição Pós-Aporte</div>
+
+  <div class="block" style="margin-bottom:28px">
+    <div class="block-header">
+      <div class="block-title">Objetivos de Caixa Vinculados</div>
+      <div class="block-badge blue">Atualizado com aporte Jun/26</div>
+    </div>
+
+    <!-- RESERVA DE EMERGÊNCIA -->
+    <div style="padding:22px 24px 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+        <div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px">Reserva de Emergência</div>
+          <div style="font-size:15px;font-family:'Playfair Display',serif;font-weight:600;color:#fff">CDB – Banco Santander · D+0</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px">Alocado</div>
+          <div style="font-size:18px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">R$ 20.205,98</div>
+          <div style="font-size:11px;color:var(--text-muted)">de <span style="color:var(--text)">R$ 25.000,00</span> necessários</div>
+        </div>
+      </div>
+
+      <!-- barra progresso -->
+      <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:6px;overflow:hidden">
+        <div style="height:100%;width:80.82%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:4px"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:18px">
+        <div style="font-size:11px;color:var(--green);font-weight:500">80,8% atingido</div>
+        <div style="font-size:11px;color:var(--red)">Falta R$ 4.794,02</div>
+      </div>
+
+      <!-- breakdown do aporte -->
+      <div style="display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap">
+        <div style="flex:1;min-width:140px;background:rgba(255,255,255,0.03);border:1px solid var(--border-soft);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Posição anterior</div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">R$ 19.130,37</div>
+        </div>
+        <div style="flex:1;min-width:140px;background:rgba(46,204,138,0.05);border:1px solid rgba(46,204,138,0.14);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Aporte Jun/26</div>
+          <div style="font-size:13px;font-weight:500;color:var(--green)">+ R$ 1.075,61</div>
+        </div>
+        <div style="flex:1;min-width:140px;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Total atual</div>
+          <div style="font-size:13px;font-weight:500;color:var(--gold)">R$ 20.205,98</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:1px;background:var(--border-soft);margin:0 24px"></div>
+
+    <!-- ENTRADA DO APARTAMENTO -->
+    <div style="padding:22px 24px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+        <div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px">Projeto · Entrada do Apartamento</div>
+          <div style="font-size:15px;font-family:'Playfair Display',serif;font-weight:600;color:#fff">CDB – Banco Santander · D+0</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px">Meta: dezembro de 2028</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px">Alocado</div>
+          <div style="font-size:18px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">R$ 22.802,59</div>
+          <div style="font-size:11px;color:var(--text-muted)">de <span style="color:var(--text)">R$ 200.000,00</span> necessários</div>
+        </div>
+      </div>
+
+      <!-- barra progresso -->
+      <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:6px;overflow:hidden">
+        <div style="height:100%;width:11.4%;background:linear-gradient(90deg,var(--blue),#7ac4ff);border-radius:4px"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:18px">
+        <div style="font-size:11px;color:var(--blue);font-weight:500">11,4% atingido</div>
+        <div style="font-size:11px;color:var(--red)">Falta R$ 177.197,41</div>
+      </div>
+
+      <!-- breakdown do aporte -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:140px;background:rgba(255,255,255,0.03);border:1px solid var(--border-soft);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Posição anterior</div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">R$ 17.695,59</div>
+        </div>
+        <div style="flex:1;min-width:140px;background:rgba(46,204,138,0.05);border:1px solid rgba(46,204,138,0.14);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Aporte Jun/26</div>
+          <div style="font-size:13px;font-weight:500;color:var(--green)">+ R$ 5.107,00</div>
+        </div>
+        <div style="flex:1;min-width:140px;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Total atual</div>
+          <div style="font-size:13px;font-weight:500;color:var(--gold)">R$ 22.802,59</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Grão · Grupo Primo</div>
+    <div class="footer-text">
+      Matheus Melo · Planejador Financeiro Pessoal<br>
+      Junho de 2026
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Este documento é de uso exclusivo do cliente Gabriel Mella e tem caráter informativo. As informações apresentadas refletem o posicionamento atual da carteira monitorada e o destino do novo aporte de junho de 2026. Recomendações não constituem garantia de rentabilidade futura. Investimentos em renda variável envolvem riscos. Consulte sempre seu planejador financeiro antes de realizar qualquer movimentação.
+  </div>
+
+</div>
+</body>
+</html>
